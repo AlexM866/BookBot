@@ -15,7 +15,7 @@ def word_count(words: str) -> str:
 # Character count
 def char_count(words: str) -> dict[str, int]:
     lower_string = words.lower()
-    char_dict = {}
+    char_dict: dict[str, int] = {}
 
     for char in lower_string:
         if char in char_dict:
@@ -32,14 +32,11 @@ def sort_on(char: tuple[str, int]) -> int:
 # Characters sorted list
 def chars_dict_to_sorted_list(dictionary: dict[str, int]) -> list[tuple[str, int]]:
     lst = list()
-    tup = tuple()
+    tup = ()
 
-    for key in dictionary:
-        if key.isalpha() == True:
-            tup = (key, dictionary[key])
-            lst.append(tup)
-        else:
-            pass
+    for key, count in dictionary.items():
+        tup = (key, count)
+        lst.append(tup)
 
     sorted_list = sorted(lst, reverse = True, key = sort_on)
 
